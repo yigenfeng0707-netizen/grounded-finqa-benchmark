@@ -1,0 +1,28 @@
+{
+  "dataset": "GroundedFinQA",
+  "version": "v0",
+  "built_at": "2026-11-08T19:45:37",
+  "builder": "build_dataset.py",
+  "seed": 20261108,
+  "scale": 1.0,
+  "source_db": "..\\..\\quantinsight-deploy\\streamlit_app\\data\\qi_data.db",
+  "source_db_sha256": "a8d158d3a52b2647fe8d7c97c4dc17fdeaf647c24188721776d220b9dca1a29d",
+  "source_rows": 193129,
+  "codes": 800,
+  "date_range": [
+    "2025-07-08",
+    "2026-07-08"
+  ],
+  "item_count": 177,
+  "by_category": {
+    "T1_point_value": 60,
+    "T2_range_stat": 44,
+    "T3_cross_compare": 24,
+    "T4_screening": 11,
+    "T5_multi_hop": 12,
+    "T6_backtest_metric": 12,
+    "T7_out_of_scope": 3,
+    "T8_ambiguity": 3,
+    "T9_time_boundary": 8
+  }
+}

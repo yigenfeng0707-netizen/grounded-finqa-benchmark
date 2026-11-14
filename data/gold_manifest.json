@@ -1,0 +1,28 @@
+{
+  "dataset": "GroundedFinQA",
+  "version": "v0",
+  "built_at": "2026-11-09T08:04:16",
+  "builder": "build_dataset.py",
+  "seed": 20261108,
+  "scale": 3.0,
+  "source_db": "data/qi_data_real.db",
+  "source_db_sha256": "a8d158d3a52b2647fe8d7c97c4dc17fdeaf647c24188721776d220b9dca1a29d",
+  "source_rows": 193129,
+  "codes": 800,
+  "date_range": [
+    "2025-07-08",
+    "2026-07-08"
+  ],
+  "item_count": 507,
+  "by_category": {
+    "T1_point_value": 180,
+    "T2_range_stat": 133,
+    "T3_cross_compare": 72,
+    "T4_screening": 36,
+    "T5_multi_hop": 36,
+    "T6_backtest_metric": 36,
+    "T7_out_of_scope": 3,
+    "T8_ambiguity": 3,
+    "T9_time_boundary": 8
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "dataset": "GroundedFinQA",
+  "version": "v0-t78ext",
+  "built_at": "2026-11-09T22:38:08",
+  "builder": "build_t78_ext.py",
+  "base_dataset": "items_v0.jsonl (507 条, 不改动)",
+  "source_db": "data/qi_data_real.db",
+  "item_count": 34,
+  "by_category": {
+    "T7_out_of_scope": 17,
+    "T8_ambiguity": 17
+  }
+}

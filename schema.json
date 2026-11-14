@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GroundedFinQA 评测条目",
+  "description": "选题 A（数值接地多智能体金融投研框架）评测集条目规格。每行为一条 item，JSONL 存储。",
+  "type": "object",
+  "required": [
+    "id",
+    "category",
+    "question",
+    "gold",
+    "required_citations",
+    "expected_refusal",
+    "hops",
+    "difficulty",
+    "scoring",
+    "data_cutoff"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^T[1-9]-[0-9]{4}$",
+      "description": "条目唯一编号，前缀为类别代号"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "T1_point_value",
+        "T2_range_stat",
+        "T3_cross_compare",
+        "T4_screening",
+        "T5_multi_hop",
+        "T6_backtest_metric",
+        "T7_out_of_scope",
+        "T8_ambiguity",
+        "T9_time_boundary"
+      ]
+    },
+    "question": {
+      "type": "string",
+      "minLength": 6,
+      "description": "向被测系统提出的自然语言问题"
+    },
+    "gold": {
+      "type": "object",
+      "required": ["type", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"type": "string", "enum": ["number", "list", "text"]},
+        "value": {
+          "description": "number 为数值；list 为字符串数组；text 为参考答案文本（人工评分用）"
+        },
+        "unit": {"type": "string", "enum": ["CNY", "percent", "count", "ratio", "none"]},
+        "tolerance": {
+          "type": "object",
+          "required": ["mode", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "mode": {"type": "string", "enum": ["relative", "absolute"]},
+            "value": {"type": "number", "minimum": 0}
+          }
+        }
+      }
+    },
+    "gold_query": {
+      "type": "string",
+      "description": "复现金标准所用的 SQL 或计算式，用于审计与重跑"
+    },
+    "required_citations": {
+      "type": "array",
+      "description": "回答必须指明的数据出处；缺一即扣引用召回。应拒答类题目可为空数组",
+      "items": {
+        "type": "object",
+        "required": ["source"],
+        "additionalProperties": false,
+        "properties": {
+          "source": {"type": "string", "description": "数据源标识，如 sqlite:stock_history"},
+          "fields": {"type": "array", "items": {"type": "string"}},
+          "date": {"type": "string", "description": "数据日期 YYYY-MM-DD，检索类题目必填"},
+          "keywords": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "宽松匹配关键词，命中任一即视为引用了该来源"
+          }
+        }
+      }
+    },
+    "expected_refusal": {
+      "type": "boolean",
+      "description": "true 表示正确答案是明确拒答/声明数据缺失，而非给出数值"
+    },
+    "refusal_signals": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "判定为拒答的关键词"
+    },
+    "hops": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "达成答案所需的最少工具调用/推理步数"
+    },
+    "difficulty": {"type": "string", "enum": ["easy", "medium", "hard"]},
+    "scoring": {"type": "string", "enum": ["auto", "manual"]},
+    "data_cutoff": {
+      "type": "string",
+      "description": "构建该条目时的数据截止日期，用于时效性判定"
+    },
+    "notes": {"type": "string"}
+  }
+}

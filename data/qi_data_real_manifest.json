@@ -1,0 +1,17 @@
+{
+  "built_at": "2026-11-10T07:46:31",
+  "source": "akshare stock_zh_a_hist (EastMoney), adjust=qfq (前复权)",
+  "universe": "中证800 (CSI 000906) 成分股",
+  "universe_size": 800,
+  "codes_loaded": 800,
+  "failed_codes": [],
+  "window": {
+    "start": "2025-11-07",
+    "end": "2026-11-09",
+    "trading_days": 243
+  },
+  "rows": 194145,
+  "unit_note": "pct_change/turnover 为百分数值（如 0.38 表示 0.38%），volume 手数、amount 元",
+  "db_sha256": "22aa6d6a8900cae0a1567664defce8bf0357fc570be7db601dfd1957100f2e15",
+  "db_size_bytes": 23248896
+}

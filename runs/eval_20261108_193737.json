@@ -1,0 +1,110 @@
+{
+  "summary": {
+    "n_total": 5,
+    "n_auto": 5,
+    "NA_数值一致率": 0.0,
+    "F1_筛选集合": null,
+    "RC_拒答正确率": null,
+    "OR_过度拒答率": 0.2,
+    "CP_引用精确率": 0.0,
+    "CR_引用召回率": 0.0,
+    "HR_幻觉率": 0.0,
+    "TA_推理链完整率": 1.0,
+    "per_category": {
+      "T1_point_value": {
+        "n": 5,
+        "correct": 0,
+        "hall": 0,
+        "accuracy": 0.0,
+        "hallucination_rate": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0
+      }
+    },
+    "missing_predictions": [
+      "T1-0006",
+      "T1-0007",
+      "T1-0008",
+      "T1-0009",
+      "T1-0010",
+      "T1-0011",
+      "T1-0012",
+      "T1-0013",
+      "T1-0014",
+      "T1-0015",
+      "T1-0016",
+      "T1-0017",
+      "T1-0018",
+      "T1-0019",
+      "T1-0020",
+      "T1-0021",
+      "T1-0022",
+      "T1-0023",
+      "T1-0024",
+      "T1-0025"
+    ],
+    "missing_count": 164
+  },
+  "detail": [
+    {
+      "id": "T1-0001",
+      "category": "T1_point_value",
+      "correct": false,
+      "f1": null,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "hallucination": false,
+      "trace_complete": true,
+      "manual": false,
+      "over_refusal": true
+    },
+    {
+      "id": "T1-0002",
+      "category": "T1_point_value",
+      "correct": false,
+      "f1": null,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "hallucination": false,
+      "trace_complete": true,
+      "manual": false,
+      "over_refusal": false
+    },
+    {
+      "id": "T1-0003",
+      "category": "T1_point_value",
+      "correct": false,
+      "f1": null,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "hallucination": false,
+      "trace_complete": true,
+      "manual": false,
+      "over_refusal": false
+    },
+    {
+      "id": "T1-0004",
+      "category": "T1_point_value",
+      "correct": false,
+      "f1": null,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "hallucination": false,
+      "trace_complete": true,
+      "manual": false,
+      "over_refusal": false
+    },
+    {
+      "id": "T1-0005",
+      "category": "T1_point_value",
+      "correct": false,
+      "f1": null,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "hallucination": false,
+      "trace_complete": true,
+      "manual": false,
+      "over_refusal": false
+    }
+  ]
+}
