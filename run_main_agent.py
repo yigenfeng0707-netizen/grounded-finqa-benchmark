@@ -53,8 +53,11 @@ def _normalize_base_url(url: str) -> str:
 
 
 def _extract_token(text: str) -> str:
-    """从密钥文件里取 token，兼容 sk- 与 QC-/其他前缀的长密钥。"""
+    """从密钥文件里取 token，兼容 sk-/ak_ 与 QC- 等前缀的长密钥。"""
     m = re.search(r"\bsk-[A-Za-z0-9_\-]{20,}", text)
+    if m:
+        return m.group(0)
+    m = re.search(r"\bak_[A-Za-z0-9_\-]{20,}", text)
     if m:
         return m.group(0)
     m = re.search(r"\b[A-Za-z]{2}-[A-Za-z0-9\-]{30,}", text)

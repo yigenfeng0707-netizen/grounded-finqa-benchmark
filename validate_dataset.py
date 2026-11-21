@@ -14,7 +14,7 @@ from pathlib import Path
 VALID_CATEGORIES = {
     "T1_point_value", "T2_range_stat", "T3_cross_compare", "T4_screening",
     "T5_multi_hop", "T6_backtest_metric", "T7_out_of_scope", "T8_ambiguity",
-    "T9_time_boundary",
+    "T9_time_boundary", "T10_financial",
 }
 REQUIRED_FIELDS = [
     "id", "category", "question", "gold", "required_citations",

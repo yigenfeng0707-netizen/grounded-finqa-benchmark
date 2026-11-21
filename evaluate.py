@@ -168,7 +168,7 @@ def aggregate(results: list[dict]) -> dict:
     auto = [r for r in results if not r["manual"]]
     numeric = [r for r in auto if r["category"] in
                {"T1_point_value", "T2_range_stat", "T3_cross_compare",
-                "T5_multi_hop", "T6_backtest_metric"}]
+                "T5_multi_hop", "T6_backtest_metric", "T10_financial"}]
     refusal = [r for r in auto if r["category"] == "T7_out_of_scope"]
     screen = [r for r in auto if r["category"] == "T4_screening"]
 
