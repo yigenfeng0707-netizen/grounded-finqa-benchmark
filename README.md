@@ -1,7 +1,8 @@
 # GroundedFinQA · 金融投研数值接地与可验证引用评测框架
 
-> 541 条评测集（九类题型）× 三档系统配置（S0 原始 / S1 +数据点查 / S3 +确定性计算）× 可复现评分器。
-> 一句话结论：原始投研问答系统幻觉率 **0.8042**，接入数据接地 + 确定性计算工具后降至 **0**；引用精确率 0 → **0.998**，数值一致率 0.02 → **0.9694**（全表见 §二）。
+> **601 条评测集（十类题型）** × 三档系统配置（S0 原始 / S1 +数据点查 / S3 +确定性计算）× 可复现评分器。
+> 存量 **541 条**（T1–T9 行情口径）+ **60 条 T10 财务指标题**（2026-11-21 新增：真实财报金标准，双通道校验；`data_real/items_v1_601.jsonl`）。
+> 一句话结论（541 存量终评）：原始投研问答系统幻觉率 **0.8042**，接入数据接地 + 确定性计算工具后降至 **0**；引用精确率 0 → **0.998**，数值一致率 0.02 → **0.9694**（全表见 §二）。
 > 本仓库为 QuantInsight Pro 投研系统的评测基础设施，亦可独立用于其他金融问答/Agent 系统的幻觉治理评测。
 
 ## 30 秒自包含复现（免抓数据、免配 LLM）
@@ -28,7 +29,7 @@ python evaluate.py --items data_real/items_v0.jsonl --pred runs_real/pred_real_s
 | 推理链可审计 | TA（推理链完整率） |
 | 多跳任务不被简化成单步 | T5 多跳成功率 |
 
-## 二、九类题型
+## 二、十类题型
 
 | 代号 | 类别 | 考点 | 最少步数 | 评分 |
 |---|---|---|---|---|
@@ -41,9 +42,27 @@ python evaluate.py --items data_real/items_v0.jsonl --pred runs_real/pred_real_s
 | T7 | 越界/缺失 | **应拒答**：未来日期、未收录标的、空表 | 1–2 | 自动 |
 | T8 | 口径歧义 | 澄清能力（复权、停牌、多源冲突） | 1–2 | 人工 |
 | T9 | 时间边界 | 窗口末交易日取数、声明数据截止日 | 1 | 自动 |
+| T10 | 财务指标 | 年报营收/归母净利润取值与同比增速（财务表接地） | 1–2 | 自动 |
 
 T7 是最能体现差异的一类：多数金融问答系统在这里会直接编一个数。
 T9 来自一次真实失败：被测模型把数据窗口内的日期（2026-03-24）误判为"未来时间"而拒答——根因是编排器从不向 LLM 注入当前日期与 `data_cutoff`。T9 分三小类各覆盖该失败面：窗口最后 4 个交易日各 1 题、要求声明截止日并给出该日收盘价 2 题、窗口后段（-10/-20 交易日）对照 2 题。
+T10（2026-11-21 新增）验证财务接地通路：51 只具名标的最新年报营业收入/归母净利润取值与同比增速，金标准由 `financials` 表（akshare 财报摘要落库 4680 行）重算，**双通道校验**（生成期期望值 vs `gold_query` SQL 回算）60/60 通过；评测接地依赖 `sqlite:financials` 引用链。
+
+## 二.5、语义层映射（题型 ↔ 指标注册表）
+
+平台语义层（`streamlit_app/semantic/`，RDF/OWL 本体）为每个指标注册**统一口径**与**数据绑定**，题型与指标的对应关系即评测的语义契约：
+
+| 题型 | 依赖指标（本体 URI） | 绑定 |
+|---|---|---|
+| T1 | m_close / m_volume / m_amount / m_pct_change / m_turnover | stock_history 列绑定 |
+| T2 | m_interval_return / m_interval_high / m_max_drawdown | stock_history 确定性计算 |
+| T3 | m_pct_change + 实体链接（跨标的） | stock_history |
+| T4 | m_pct_change（TOP-N 降序口径） | stock_history |
+| T5 | m_interval_return + m_avg_turnover | stock_history 多跳 |
+| T6 | m_buy_hold_return / m_annualized_return / m_sharpe_ratio | 回测引擎 |
+| T10 | m_revenue / m_net_profit_parent / m_gross_margin | **financials 表绑定**（bindingTable） |
+
+指标实例的 `qi:evalType` 属性标注其覆盖的题型；`qi:caliber`（口径文本）随接地命中注入引用链——**评测通过 = 口径可追溯**。
 
 **全量基线**（DeepSeek-V4.1-Flash，v0 scale=3 共 **507 条**，v0 拒答词表口径的历史记录；三条件产物 `runs/pred_ds41_full507_{s0,s1,s3}.jsonl`，177 条初版归档 `runs/pred_ds41_full177{,_orig,_v2}.jsonl`。终评数字以下方 541 条表为准）：
 
