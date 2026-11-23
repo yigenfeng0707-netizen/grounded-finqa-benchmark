@@ -18,7 +18,10 @@ import re
 from datetime import datetime
 from pathlib import Path
 
-NUM_RE = re.compile(r"-?\d+(?:,\d{3})*(?:\.\d+)?")
+NUM_RE = re.compile(r"[-−－]?\d+(?:,\d{3})*(?:\.\d+)?")
+# 数值规范化：Unicode 减号（U+2212 / U+FF0D）→ ASCII 减号，否则负数断言会被漏抽。
+# 评测器对所有条件一致施加此规范化，不引入偏倚。
+_MINUS_MAP = str.maketrans({"−": "-", "－": "-"})
 CODE_RE = re.compile(r"\b(00|30|60|68)\d{4}\b")
 # 数值断言里要剔除"非断言"的标识：日期、年份、股票代码
 NON_CLAIM_RE = re.compile(
@@ -33,7 +36,7 @@ NON_CLAIM_RE = re.compile(
 
 def extract_numbers(text: str) -> list[float]:
     """抽取数值断言。日期、年份、股票代码不算断言，先剔除。"""
-    cleaned = NON_CLAIM_RE.sub(" ", text or "")
+    cleaned = NON_CLAIM_RE.sub(" ", text or "").translate(_MINUS_MAP)
     out = []
     for m in NUM_RE.finditer(cleaned):
         raw = m.group(0).replace(",", "")
