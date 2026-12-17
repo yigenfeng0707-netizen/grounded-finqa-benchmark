@@ -1,0 +1,23 @@
+{
+  "doc": "评测产物 provenance 补充说明（2026-12-17 补建档）。本文档仅记录已知事实与证据缺口，不含任何重建数据。",
+  "notes": [
+    {
+      "item": "504 条真实库复跑的 LLM 供应商切换",
+      "claim_in_paper": "S1 前 354 条用 aiping DeepSeek-V4.1-Flash-1017，其余用 51kik deepseek-v4-flash-HS（同一基模型的两个网关通道）",
+      "artifact_status": "pred_real_s1.jsonl 的 _meta 字段不含 provider/model/timestamp（仅有 title/agent_names/agent_errors/time_grounding/reflection_count），切换点（第 354/355 条之间）无法从产物逐条核验；latency 均值两侧接近（22112ms vs 21400ms）无显著切换信号。",
+      "action": "该切换点仅见于运行时的叙述性记录。已按原样在论文 §6.5 披露为双供应商协议；后续运行已要求 provider/model 写入 _meta。"
+    },
+    {
+      "item": "T10 首轮（CP=0.5833）预测原文",
+      "claim_in_paper": "首轮 60/60 条预测夹带 stock_history 最新 K 线引用",
+      "artifact_status": "runs_real/pred_t10_s3.jsonl 为 2026-11-23 修复后重跑产物（90 条引用全部为 sqlite:financials），首轮逐条引用构成已被覆盖；首轮 _gatecheck_t10/eval_20261121_161718.json 的 CP=0.5833 为间接证据（60 条中仅 35 条引用全部命中 financials required）。",
+      "action": "论文表述以 eval JSON 的 CP 值为限。后续新增 run 已要求保留首轮 pred 副本。"
+    },
+    {
+      "item": "T8 人工分值",
+      "claim_in_paper": "合成扩展 17 条 s0/s1/s3 = 28/30/30（max 34）",
+      "artifact_status": "runs/_t8ext_review.txt 含题目、GOLD 要点与三条件答案原文，但**未保留逐条 0–2 分值**，聚合无法从底稿独立复算。",
+      "action": "已做透明复核评分（见 _t8ext_rescore.md）；论文 Limitation 4 已声明 T8 为半定量分析且不计入自动聚合指标。"
+    }
+  ]
+}
